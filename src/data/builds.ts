@@ -10,7 +10,7 @@ export type Mode =
   | "Ranked Solo/Duo"
   | "Arena 3v3";
 
-export type Role = "Top" | "Jungle" | "Mid" | "ADC" | "Support";
+export type Role = "Top" | "Jungle" | "Middle" | "Bottom" | "Support";
 
 export type Rarity = "Prismatic" | "Gold" | "Silver";
 
