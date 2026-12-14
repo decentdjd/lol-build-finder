@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import BuildResults from "./BuildResults";
 
 type Champion = {
   id: string;
@@ -143,10 +144,14 @@ export default function App() {
         Generate Build
       </button>
 
-      {showNotice && (
-        <p className="mt-4 rounded-lg border border-[#3C3C41] bg-[#1E2328] p-4 text-sm text-[#A09B8C]">
-          Placeholder: build results for {selected?.name} in {mode}{role ? ` (${role})` : ""} are coming in a later stage. No build data is shown yet.
-        </p>
+      {showNotice && ready && selected && mode && (
+        <BuildResults
+          championId={selected.id}
+          championName={selected.name}
+          mode={mode}
+          role={needsRole ? role : null}
+          version={version}
+        />
       )}
 
       <footer className="mt-10 space-y-2 text-center text-xs text-[#5B5A56]">
