@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import BuildResults from "./BuildResults";
+import { championRoles, ROLE_DATA_PATCH, type LaneRole } from "./data/championRoles";
 
 type Champion = {
   id: string;
@@ -19,7 +20,16 @@ const MODES = [
 type Mode = (typeof MODES)[number];
 
 const ROLE_MODES: Mode[] = ["Draft", "Ranked Solo/Duo"];
-const ROLES = ["Top", "Jungle", "Mid", "ADC", "Support"];
+const ROLES: LaneRole[] = ["Top", "Jungle", "Middle", "Bottom", "Support"];
+const ROLE_ICON_FILE: Record<LaneRole, string> = {
+  Top: "top",
+  Jungle: "jungle",
+  Middle: "middle",
+  Bottom: "bottom",
+  Support: "utility",
+};
+const roleIcon = (r: LaneRole) =>
+  `https://raw.communitydragon.org/latest/plugins/rcp-fe-lol-clash/global/default/assets/images/position-selector/positions/icon-position-${ROLE_ICON_FILE[r]}.png`;
 const DDRAGON = "https://ddragon.leagueoflegends.com";
 
 export default function App() {
@@ -31,6 +41,7 @@ export default function App() {
   const [mode, setMode] = useState<Mode | null>(null);
   const [role, setRole] = useState<string | null>(null);
   const [showNotice, setShowNotice] = useState(false);
+  const [roleFilter, setRoleFilter] = useState<LaneRole | null>(null);
 
   useEffect(() => {
     async function load() {
@@ -50,8 +61,13 @@ export default function App() {
   }, []);
 
   const filtered = useMemo(
-    () => champions.filter((c) => c.name.toLowerCase().includes(search.toLowerCase())),
-    [champions, search]
+    () =>
+      champions.filter(
+        (c) =>
+          c.name.toLowerCase().includes(search.toLowerCase()) &&
+          (roleFilter === null || (championRoles[c.id] ?? []).includes(roleFilter))
+      ),
+    [champions, search, roleFilter]
   );
 
   const needsRole = mode !== null && ROLE_MODES.includes(mode);
@@ -100,6 +116,32 @@ export default function App() {
               placeholder="Search champions..."
               className="mb-3 w-full rounded-lg border border-[#3C3C41] bg-[#1E2328] px-4 py-3 text-base outline-none focus:border-[#C8AA6E]"
             />
+            <div className="mb-1 grid grid-cols-6 gap-1">
+              <button
+                onClick={() => setRoleFilter(null)}
+                className={`rounded-lg border py-2 text-xs font-bold ${
+                  roleFilter === null ? "border-[#C8AA6E] bg-[#C8AA6E]/20 text-[#F0E6D2]" : "border-[#3C3C41] bg-[#1E2328] text-[#A09B8C]"
+                }`}
+              >
+                All
+              </button>
+              {ROLES.map((r) => (
+                <button
+                  key={r}
+                  onClick={() => setRoleFilter(r)}
+                  aria-label={r}
+                  className={`flex flex-col items-center rounded-lg border py-1 ${
+                    roleFilter === r ? "border-[#C8AA6E] bg-[#C8AA6E]/20" : "border-[#3C3C41] bg-[#1E2328]"
+                  }`}
+                >
+                  <img src={roleIcon(r)} alt="" className={`h-6 w-6 ${roleFilter === r ? "" : "opacity-60"}`} />
+                  <span className="text-[10px] text-[#A09B8C]">{r}</span>
+                </button>
+              ))}
+            </div>
+            <p className="mb-3 text-[11px] text-[#5B5A56]">
+              Main roles from Meraki Analytics, patch {ROLE_DATA_PATCH}. May be out of date.
+            </p>
             <div className="grid max-h-80 grid-cols-4 gap-2 overflow-y-auto sm:grid-cols-6">
               {filtered.map((c) => (
                 <button key={c.id} onClick={() => setSelected(c)} className="flex flex-col items-center gap-1">
@@ -128,7 +170,8 @@ export default function App() {
           <h2 className="mb-2 text-sm font-bold uppercase tracking-wider text-[#C8AA6E]">3. Role</h2>
           <div className="grid grid-cols-3 gap-2">
             {ROLES.map((r) => (
-              <button key={r} onClick={() => setRole(r)} className={btn(role === r)}>
+              <button key={r} onClick={() => setRole(r)} className={`${btn(role === r)} flex items-center justify-center gap-2`}>
+                <img src={roleIcon(r)} alt="" className="h-5 w-5" />
                 {r}
               </button>
             ))}
