@@ -15,8 +15,8 @@ type Props = {
 
 function Section({ n, title, children }: { n: number; title: string; children: ReactNode }) {
   return (
-    <section className="rounded-xl border border-[#3C3C41] bg-[#1E2328] p-4">
-      <h3 className="mb-3 text-sm font-bold uppercase tracking-wider text-[#C8AA6E]">
+    <section className="rounded-xl border border-[#3F352E] bg-[#28211D] p-4">
+      <h3 className="mb-3 text-base font-semibold text-[#FF7A6B]">
         {n}. {title}
       </h3>
       {children}
@@ -24,7 +24,7 @@ function Section({ n, title, children }: { n: number; title: string; children: R
   );
 }
 
-const Empty = () => <p className="text-sm text-[#A09B8C]">No verified data yet.</p>;
+const Empty = () => <p className="text-sm text-[#B8A99B]">No verified data yet.</p>;
 
 const Bullets = ({ list }: { list: string[] }) =>
   list.length ? (
@@ -46,10 +46,10 @@ export default function BuildResults({ championId, championName, mode, role, ver
 
   return (
     <div className="mt-6 space-y-4">
-      <h2 className="text-center text-xl font-bold text-[#F0E6D2]">{label}</h2>
+      <h2 className="text-center text-xl font-bold text-[#F7EEE3]">{label}</h2>
 
       {!build && (
-        <p className="rounded-lg border border-[#3C3C41] bg-[#0A1428] p-3 text-sm text-[#A09B8C]">
+        <p className="rounded-lg border border-[#3F352E] bg-[#1B1714] p-3 text-sm text-[#B8A99B]">
           There's no verified build for {label} yet. We only show builds from named sources, so this one hasn't been added.
         </p>
       )}
@@ -69,7 +69,7 @@ export default function BuildResults({ championId, championName, mode, role, ver
                   <p className="font-bold" style={{ color: RARITY_COLORS[a.rarity] }}>
                     {a.name} <span className="text-xs font-normal">({a.rarity})</span>
                   </p>
-                  <p className="text-sm text-[#A09B8C]">{a.explanation}</p>
+                  <p className="text-sm text-[#B8A99B]">{a.explanation}</p>
                 </li>
               ))}
             </ul>
@@ -81,7 +81,7 @@ export default function BuildResults({ championId, championName, mode, role, ver
             {build.runes.map((r) => (
               <li key={r.name} className="text-sm">
                 <span className="font-bold">{r.name}</span>
-                {r.note && <span className="text-[#A09B8C]"> - {r.note}</span>}
+                {r.note && <span className="text-[#B8A99B]"> - {r.note}</span>}
               </li>
             ))}
           </ul>
@@ -95,17 +95,17 @@ export default function BuildResults({ championId, championName, mode, role, ver
           <ol className="space-y-2">
             {build.items.map((it, i) => (
               <li key={it.name} className="flex items-center gap-3 text-sm">
-                <span className="w-5 text-[#A09B8C]">{i + 1}.</span>
+                <span className="w-5 text-[#B8A99B]">{i + 1}.</span>
                 {it.itemId && version && (
                   <img
                     src={`${DDRAGON}/cdn/${version}/img/item/${it.itemId}.png`}
                     alt={it.name}
-                    className="h-10 w-10 rounded border border-[#C8AA6E]"
+                    className="h-10 w-10 rounded border border-[#FB8C3C]"
                   />
                 )}
                 <span>
                   <span className="font-bold">{it.name}</span>
-                  {it.note && <span className="text-[#A09B8C]"> - {it.note}</span>}
+                  {it.note && <span className="text-[#B8A99B]"> - {it.note}</span>}
                 </span>
               </li>
             ))}
@@ -139,11 +139,11 @@ export default function BuildResults({ championId, championName, mode, role, ver
         {build ? (
           <div className="space-y-1 text-sm">
             {build.sources.map((s) => (
-              <a key={s.url + s.name} href={s.url} target="_blank" rel="noreferrer" className="block text-[#0AC8B9] underline">
+              <a key={s.url + s.name} href={s.url} target="_blank" rel="noreferrer" className="block text-[#FBBF24] underline">
                 {s.name}
               </a>
             ))}
-            <p className="text-[#A09B8C]">Checked on patch {build.patch}, {build.dateChecked}.</p>
+            <p className="text-[#B8A99B]">Checked on patch {build.patch}, {build.dateChecked}.</p>
           </div>
         ) : (
           <Empty />
