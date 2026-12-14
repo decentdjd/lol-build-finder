@@ -1,7 +1,6 @@
 @import "tailwindcss";
 
 body {
-  background: #0a1428;
-  color: #f0e6d2;
-  font-family: system-ui, -apple-system, sans-serif;
+  background-color: #1B1714;
+  color: #F7EEE3;
 }
