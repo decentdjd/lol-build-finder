@@ -82,29 +82,29 @@ export default function App() {
   const btn = (active: boolean) =>
     `rounded-lg border px-3 py-3 text-sm font-semibold transition ${
       active
-        ? "border-[#C8AA6E] bg-[#C8AA6E]/20 text-[#F0E6D2]"
-        : "border-[#3C3C41] bg-[#1E2328] text-[#A09B8C]"
+        ? "border-[#FB8C3C] bg-[#FB8C3C]/20 text-[#F7EEE3]"
+        : "border-[#3F352E] bg-[#28211D] text-[#B8A99B]"
     }`;
 
   return (
     <div className="mx-auto min-h-screen max-w-2xl px-4 pb-10 pt-6">
       <header className="mb-6 text-center">
-        <h1 className="text-3xl font-bold tracking-wide text-[#C8AA6E]">LoL Build Finder</h1>
-        <p className="mt-1 text-sm text-[#A09B8C]">Champion builds for the exact mode you're playing</p>
+        <h1 className="text-3xl font-bold tracking-wide text-[#FB8C3C]">LoL Build Finder</h1>
+        <p className="mt-1 text-sm text-[#B8A99B]">Champion builds for the exact mode you're playing</p>
       </header>
 
       {error && <p className="mb-4 rounded-lg bg-red-900/40 p-3 text-sm">{error}</p>}
 
       <section className="mb-6">
-        <h2 className="mb-2 text-sm font-bold uppercase tracking-wider text-[#C8AA6E]">1. Champion</h2>
+        <h2 className="mb-2 text-base font-semibold text-[#FF7A6B]">1. Champion</h2>
         {selected ? (
-          <div className="flex items-center gap-3 rounded-xl border border-[#C8AA6E] bg-[#1E2328] p-3">
+          <div className="flex items-center gap-3 rounded-xl border border-[#FB8C3C] bg-[#28211D] p-3">
             <img src={`${DDRAGON}/cdn/${version}/img/champion/${selected.image.full}`} alt={selected.name} className="h-16 w-16 rounded-lg" />
             <div className="flex-1">
               <p className="text-lg font-bold">{selected.name}</p>
-              <p className="text-sm capitalize text-[#A09B8C]">{selected.title}</p>
+              <p className="text-sm capitalize text-[#B8A99B]">{selected.title}</p>
             </div>
-            <button onClick={() => { setSelected(null); setShowNotice(false); }} className="text-sm text-[#0AC8B9]">
+            <button onClick={() => { setSelected(null); setShowNotice(false); }} className="text-sm text-[#FBBF24]">
               Change
             </button>
           </div>
@@ -114,13 +114,13 @@ export default function App() {
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search champions..."
-              className="mb-3 w-full rounded-lg border border-[#3C3C41] bg-[#1E2328] px-4 py-3 text-base outline-none focus:border-[#C8AA6E]"
+              className="mb-3 w-full rounded-lg border border-[#3F352E] bg-[#28211D] px-4 py-3 text-base outline-none focus:border-[#FB8C3C]"
             />
             <div className="mb-1 grid grid-cols-6 gap-1">
               <button
                 onClick={() => setRoleFilter(null)}
                 className={`rounded-lg border py-2 text-xs font-bold ${
-                  roleFilter === null ? "border-[#C8AA6E] bg-[#C8AA6E]/20 text-[#F0E6D2]" : "border-[#3C3C41] bg-[#1E2328] text-[#A09B8C]"
+                  roleFilter === null ? "border-[#FB8C3C] bg-[#FB8C3C]/20 text-[#F7EEE3]" : "border-[#3F352E] bg-[#28211D] text-[#B8A99B]"
                 }`}
               >
                 All
@@ -131,21 +131,21 @@ export default function App() {
                   onClick={() => setRoleFilter(r)}
                   aria-label={r}
                   className={`flex flex-col items-center rounded-lg border py-1 ${
-                    roleFilter === r ? "border-[#C8AA6E] bg-[#C8AA6E]/20" : "border-[#3C3C41] bg-[#1E2328]"
+                    roleFilter === r ? "border-[#FB8C3C] bg-[#FB8C3C]/20" : "border-[#3F352E] bg-[#28211D]"
                   }`}
                 >
                   <img src={roleIcon(r)} alt="" className={`h-6 w-6 ${roleFilter === r ? "" : "opacity-60"}`} />
-                  <span className="text-[10px] text-[#A09B8C]">{r}</span>
+                  <span className="text-[10px] text-[#B8A99B]">{r}</span>
                 </button>
               ))}
             </div>
-            <p className="mb-3 text-[11px] text-[#5B5A56]">
+            <p className="mb-3 text-[11px] text-[#8C7E72]">
               Main roles from Meraki Analytics, patch {ROLE_DATA_PATCH}. May be out of date.
             </p>
             <div className="grid max-h-80 grid-cols-4 gap-2 overflow-y-auto sm:grid-cols-6">
               {filtered.map((c) => (
                 <button key={c.id} onClick={() => setSelected(c)} className="flex flex-col items-center gap-1">
-                  <img src={`${DDRAGON}/cdn/${version}/img/champion/${c.image.full}`} alt={c.name} loading="lazy" className="h-14 w-14 rounded-lg border border-[#3C3C41]" />
+                  <img src={`${DDRAGON}/cdn/${version}/img/champion/${c.image.full}`} alt={c.name} loading="lazy" className="h-14 w-14 rounded-lg border border-[#3F352E]" />
                   <span className="w-full truncate text-center text-xs">{c.name}</span>
                 </button>
               ))}
@@ -155,7 +155,7 @@ export default function App() {
       </section>
 
       <section className="mb-6">
-        <h2 className="mb-2 text-sm font-bold uppercase tracking-wider text-[#C8AA6E]">2. Game mode</h2>
+        <h2 className="mb-2 text-base font-semibold text-[#FF7A6B]">2. Game mode</h2>
         <div className="grid grid-cols-2 gap-2">
           {MODES.map((m) => (
             <button key={m} onClick={() => pickMode(m)} className={btn(mode === m)}>
@@ -167,7 +167,7 @@ export default function App() {
 
       {needsRole && (
         <section className="mb-6">
-          <h2 className="mb-2 text-sm font-bold uppercase tracking-wider text-[#C8AA6E]">3. Role</h2>
+          <h2 className="mb-2 text-base font-semibold text-[#FF7A6B]">3. Role</h2>
           <div className="grid grid-cols-3 gap-2">
             {ROLES.map((r) => (
               <button key={r} onClick={() => setRole(r)} className={`${btn(role === r)} flex items-center justify-center gap-2`}>
@@ -182,7 +182,7 @@ export default function App() {
       <button
         disabled={!ready}
         onClick={() => setShowNotice(true)}
-        className="w-full rounded-xl bg-gradient-to-r from-[#5B3FD1] to-[#0A7BC8] py-4 text-lg font-bold disabled:opacity-40"
+        className="w-full rounded-xl bg-gradient-to-r from-[#C2410C] to-[#9A3412] py-4 text-lg font-bold disabled:opacity-40"
       >
         Generate Build
       </button>
@@ -197,13 +197,8 @@ export default function App() {
         />
       )}
 
-      <footer className="mt-10 space-y-2 text-center text-xs text-[#5B5A56]">
+      <footer className="mt-10 text-center text-xs text-[#8C7E72]">
         <p>Champion data and images from Riot Data Dragon{version ? `, patch ${version}` : ""}.</p>
-        <p>
-          LoL Build Finder isn't endorsed by Riot Games and doesn't reflect the views or opinions of Riot Games or
-          anyone officially involved in producing or managing Riot Games properties. League of Legends and Riot Games
-          are trademarks or registered trademarks of Riot Games, Inc.
-        </p>
       </footer>
     </div>
   );
